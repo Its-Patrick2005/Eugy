@@ -1,0 +1,5 @@
+# old versions kept locally as backups; not part of the site
+previous-version/
+
+# test screenshots
+.playwright-mcp/

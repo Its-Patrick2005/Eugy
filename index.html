@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1F42">
+  <title>For Eugenia</title>
+  <meta name="description" content="A small thing, made by hand.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=15">
+</head>
+<body>
+  <!-- the sky, the waterfall and the pool, always behind everything -->
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <!-- flowers around the pool and petals falling (drawn by main.js) -->
+  <div class="garden" aria-hidden="true"></div>
+
+  <main id="stage">
+
+    <!-- ============ Scene 1 · Intro ============ -->
+    <section class="scene scene--intro is-active" data-scene="intro" aria-label="Intro">
+
+      <div class="loader" aria-live="polite">
+        <p class="loader__label" data-text="intro.loadingLabel"></p>
+        <p class="loader__count">
+          <span class="loader__num">0</span><span class="loader__pct">%</span>
+        </p>
+        <div class="loader__track" aria-hidden="true">
+          <span class="loader__fill"></span>
+          <span class="loader__head"></span>
+        </div>
+        <p class="loader__status"></p>
+        <div class="loader__error" hidden>
+          <p class="loader__error-title"></p>
+          <p class="loader__error-detail"></p>
+        </div>
+      </div>
+
+      <div class="invite" hidden>
+        <h1 class="invite__line starry" data-text="intro.invite"></h1>
+        <p class="invite__tap"><span data-text="intro.tap"></span></p>
+      </div>
+
+      <!-- full-screen tap target, enabled once the invite is visible -->
+      <button class="tap-catcher" type="button" hidden></button>
+    </section>
+
+    <!-- ============ Scene 2 · Seven things ============ -->
+    <section class="scene scene--things" data-scene="things" aria-label="Seven things" hidden>
+      <div class="things__meaning" hidden>
+        <p class="things__meaning-line starry" data-text="things.meaning"></p>
+        <p class="things__meaning-aside" data-text="things.meaningAside"></p>
+      </div>
+      <div class="things__page" aria-live="polite"></div>
+      <p class="hint things__hint"></p>
+      <button class="tap-catcher" type="button" hidden></button>
+    </section>
+
+    <!-- ============ Scene 3 · Thank you ============ -->
+    <section class="scene scene--thanks" data-scene="thanks" aria-label="Thank you" hidden>
+      <div class="thanks">
+        <h2 class="thanks__heading starry" data-text="thanks.heading"></h2>
+        <div class="thanks__lines"></div>
+        <p class="thanks__last starry" data-text="thanks.last"></p>
+        <p class="hint" data-text="thanks.hint"></p>
+      </div>
+      <button class="tap-catcher" type="button"></button>
+    </section>
+
+    <!-- ============ Scene 4 · The question ============ -->
+    <section class="scene scene--question" data-scene="question" aria-label="Question" hidden>
+      <div class="question">
+        <p class="question__eyebrow" data-text="question.eyebrow"></p>
+        <h2 class="question__prompt starry" data-text="question.prompt"></h2>
+        <div class="options"></div>
+        <p class="question__reply" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ============ Scene 5 · Happy birthday ============ -->
+    <section class="scene scene--finale" data-scene="finale" aria-label="Happy birthday" hidden>
+      <!-- 17 → 18: liquid numerals, melted together by the goo filter below -->
+      <div class="age" aria-hidden="true">
+        <div class="age__goo">
+          <div class="age__nums">
+            <span class="age__num age__num--from"></span>
+            <span class="age__num age__num--to"></span>
+          </div>
+        </div>
+        <p class="age__years"></p>
+      </div>
+      <p class="sr-only age__sr" aria-live="polite"></p>
+
+      <!-- the words come up out of the sea; this box ends at the waterline -->
+      <div class="baptism">
+        <div class="baptism__inner">
+          <h1 class="liquid liquid--title" data-text="finale.title"></h1>
+          <p class="liquid liquid--name" data-text="finale.name"></p>
+          <div class="welcome">
+            <p class="liquid liquid--welcome" data-text="finale.welcome"></p>
+            <span class="laugh" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="after">
+        <p class="after__hint" data-text="finale.hint"></p>
+        <button class="after__replay" type="button" data-text="finale.replay"></button>
+      </div>
+
+      <svg class="fx" width="0" height="0" aria-hidden="true">
+        <defs>
+          <filter id="goo" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+            <feGaussianBlur id="goo-blur" in="SourceGraphic" stdDeviation="1.5" result="b"/>
+            <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="g"/>
+            <feComposite in="SourceGraphic" in2="g" operator="atop"/>
+          </filter>
+        </defs>
+      </svg>
+    </section>
+
+  </main>
+
+  <!-- the collected letters, floating on the water; stays across scenes -->
+  <div class="tray" aria-hidden="true" hidden></div>
+
+  <!-- music toggle: only shown once audio actually plays -->
+  <button class="sound" type="button" aria-pressed="false" hidden>
+    <svg class="sound__icon sound__icon--on" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" />
+      <path class="sound__wave" d="M15.5 9.2a4 4 0 0 1 0 5.6" />
+      <path class="sound__wave" d="M18 6.8a7.4 7.4 0 0 1 0 10.4" />
+    </svg>
+    <svg class="sound__icon sound__icon--off" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" />
+      <path d="M16 9.5l5 5M21 9.5l-5 5" />
+    </svg>
+  </button>
+
+  <audio id="song" preload="none" loop></audio>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- bump ?v= after editing a file if a browser keeps showing the old version -->
+  <script src="content.js?v=15"></script>
+  <script src="main.js?v=15"></script>
+</body>
+</html>

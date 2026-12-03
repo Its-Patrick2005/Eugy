@@ -67,7 +67,7 @@ window.CONTENT = {
       { drawing: "eye",        line: "To the girl that is never moved by mere words ",    aside: "No no no .you can't lick her brains 😂" },
       { drawing: "lighthouse", line: "To the girl that made me believe in love again ",                  aside: "she chose me with sakora ....with a f**king sakora😭💗😂" },
       { drawing: "sun",        line: "To chef Olololo",     aside: "10 times better than chef Abby....our chef abby 😂" },
-      { drawing: "boat",       line: "To miss I dont care ooo ",                  aside: "but still she puts her self there when her freinds need her .....I know you deny it but its fact 😂" },
+      { drawing: "boat",       line: "To miss I dont care ooo ",                  aside: "but still she puts her self there when her freinds need her .....I know you will deny it but its fact 😂" },
       { drawing: "birds",      line: "Last but not least ..... to the most honest person I know as of now ",                          aside: "You might think you are not loyal but an honest person is more than just a loyal person 💗" }
     ]
   },
@@ -94,7 +94,7 @@ window.CONTENT = {
   question: {
     chapter: { eyebrow: "Part three", title: "The adult question" },
     eyebrow: "Be honest.",
-    prompt: "So, are you ready to be an adult?",
+    prompt: "So, are you ready to be an adult...like legal type sh*t 😂?",
     options: [
       { text: "I was born ready",             reply: "That's what I thought." },
       { text: "Do I have a choice?",          reply: "None whatsoever." },
@@ -113,7 +113,7 @@ window.CONTENT = {
     years: "years",
     title: "Happy Birthday",
     name: "Eugenia",
-    welcome: "Welcome to adulthood",
+    welcome: "Welcome to adulthood,child 😂💗",
     hint: "tap the sky",
     replay: "Watch it again"
   }

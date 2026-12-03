@@ -15,7 +15,7 @@ window.CONTENT = {
 
   /* ---------- Background audio ---------- */
   audio: {
-    src: "audio/song.mp3",   // drop your file here; if it's missing, the toggle just stays hidden
+    src: "audio/nuvole-bianche.mp3",  // the song, starts on her first tap (keep it inside the audio folder)
     volume: 0.55,            // 0 to 1
     muteLabel: "Mute music",
     unmuteLabel: "Play music"
